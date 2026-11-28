@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+jobs:
+  contract-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Build
+        run: dotnet build --configuration Release
+
+      # The consumer tests generate the contract (pacts/Consumer-BasicApi.json)...
+      - name: Consumer contract tests
+        run: dotnet test --project tests/Consumer.PactTests --configuration Release --no-build
+
+      # ...which the provider is then verified against.
+      - name: Provider verification
+        run: dotnet test --project tests/Provider.PactTests --configuration Release --no-build
+
+      - name: Upload pact file
+        uses: actions/upload-artifact@v4
+        with:
+          name: pacts
+          path: pacts/*.json
