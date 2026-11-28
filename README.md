@@ -1,6 +1,7 @@
 # BasicPact — Consumer-Driven Contract Testing with Pact & .NET
 
 [![CI](../../actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 A small, self-contained example of **consumer-driven contract testing** using
 [Pact](https://docs.pact.io/) ([PactNet 5](https://github.com/pact-foundation/pact-net)) and **.NET 10**.
@@ -107,3 +108,7 @@ curl http://localhost:5080/basic/tester   # {"id":"tester","number":21}
 In a real multi-team setup, the pact file would be published to a
 [Pact Broker / PactFlow](https://docs.pact.io/pact_broker) instead of being shared through the
 repository, and `can-i-deploy` would gate releases.
+
+## License
+
+[MIT](LICENSE)
