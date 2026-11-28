@@ -4,6 +4,13 @@ on:
   push:
     branches: [master]
   pull_request:
+  # Lets the portfolio site start a run through the GitHub API
+  workflow_dispatch:
+
+# One run per branch at a time, so repeated manual starts queue instead of piling up
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   contract-tests:
