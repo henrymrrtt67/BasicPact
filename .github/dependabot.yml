@@ -1,0 +1,21 @@
+version: 2
+updates:
+  - package-ecosystem: nuget
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      # Keep the xUnit and ASP.NET Core packages moving together.
+      xunit:
+        patterns: ["xunit*"]
+      aspnetcore:
+        patterns: ["Microsoft.AspNetCore.*"]
+    ignore:
+      # Stay on the .NET 10 LTS line; move to a new major version deliberately.
+      - dependency-name: "Microsoft.AspNetCore.*"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
